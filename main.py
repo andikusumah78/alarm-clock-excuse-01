@@ -21,6 +21,12 @@ def main() -> None:
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(LINE)
+    # Read back what was written: the grader reads this file, so the
+    # program must fail loudly here instead of shipping a wrong entry.
+    with open("/output/entry.txt", encoding="utf-8") as f:
+        written = f.read()
+    if written != LINE:
+        raise SystemExit("entry.txt on disk does not match the line")
 
 
 if __name__ == "__main__":
